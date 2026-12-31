@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>登录 · Sajangnim</title><link rel="stylesheet" href="panel.css"></head><body>
+<header><b>Sajangnim K-Pop Store</b><a href="index.html">回商店</a></header><main>
+<div class="card"><h2>登录 / Login</h2><form id="in"><input id="u" placeholder="用户名" required><input id="p" type="password" placeholder="密码" required><button>登录</button></form><p id="msg" role="status"></p></div>
+<div class="card"><h3>顾客注册</h3><form id="reg"><input id="nu" placeholder="用户名（英文或数字）" required><button>注册</button></form><small>模拟版：新账号密码固定是 demo123。请不要输入真实密码或个人资料。</small></div>
+<div class="card"><h3>演示账号（密码都是 demo123）</h3><p>customer（顾客）、admin（管理员）、super（超级管理员）</p></div></main>
+<script src="data.js"></script><script>
+(() => {
+  const go = x => location.href = x.role === "admin" ? "admin.html" : x.role === "super" ? "super.html" : "index.html";
+  const $ = id => document.getElementById(id);
+  $("in").onsubmit = e => { e.preventDefault(); const x = Store.login($("u").value.trim().toLowerCase(), $("p").value); x ? go(x) : $("msg").textContent = "用户名或密码不对，或账号已停用。" };
+  $("reg").onsubmit = e => { e.preventDefault(); Store.register($("nu").value) ? go({ role: "customer" }) : $("msg").textContent = "用户名要 3 到 20 个英文、数字或 _，而且不能重复。" };
+})();
+</script></body></html>

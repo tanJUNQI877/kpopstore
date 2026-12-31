@@ -93,9 +93,17 @@ button,.go{transition:scale .1s}button:not(:disabled):active,.go:active{scale:.9
 .fx{position:fixed;z-index:99;pointer-events:none;font:700 16px Jua,system-ui,sans-serif;translate:-50% -50%;text-shadow:0 0 6px #fff}
 #toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--ink);color:#fff;border-radius:99px;padding:9px 20px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;white-space:nowrap}
 #toast.on{opacity:1}
+.cheer{margin-top:40px;background:#fff0f6;border-radius:24px;padding:24px;text-align:center}.cheer p{margin:6px 0 12px}
+.cheer select{border:1px solid var(--line);border-radius:99px;background:#fff;padding:7px 14px}
+#chBtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+#chBtns button{background:#fff;border:1px solid var(--line);border-radius:99px;padding:9px 16px}
+#chBtns button:disabled{opacity:.55}#chBtns button[aria-pressed=true]{background:var(--berry);color:#fff;opacity:1}
+.art img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+#co{display:flex;flex-direction:column;gap:8px;margin-top:12px}#co[hidden]{display:none}#co input{border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+#acct{display:flex;gap:10px}#acct a,#acct button{background:none;color:var(--ink);text-decoration:underline;padding:0}
 </style></head><body>
 <div class="ann" data-t="ann"></div>
-<header><div class="wrap"><span class="brand">Sajangnim K-Pop Store</span><div class="right"><div class="lang"><button class="flip" id="flip" aria-haspopup="true" aria-expanded="false" aria-label="Language"></button><div class="menu" id="menu" hidden></div></div><button class="bag" id="open"></button></div></div><div class="fanbar"><div class="wrap"><label><span data-t="fanL"></span> <select id="bias"></select></label><span id="fanLinks"></span><button id="snd" type="button"></button></div></div>
+<header><div class="wrap"><span class="brand">Sajangnim K-Pop Store</span><div class="right"><div class="lang"><button class="flip" id="flip" aria-haspopup="true" aria-expanded="false" aria-label="Language"></button><div class="menu" id="menu" hidden></div></div><button class="bag" id="open"></button></div></div><div class="fanbar"><div class="wrap"><label><span data-t="fanL"></span> <select id="bias"></select></label><span id="fanLinks"></span><span id="acct"></span><button id="snd" type="button"></button></div></div>
 </header>
 <section class="hero"><div class="wrap"><div><h1>사장님,<br><span data-t="h1"></span></h1><p data-t="sub"></p><a class="go" href="#shop" data-t="go"></a></div>
 <div class="fan" id="fan" aria-hidden="true"></div></div></section>
@@ -106,12 +114,14 @@ button,.go{transition:scale .1s}button:not(:disabled):active,.go:active{scale:.9
 <section class="sec" id="preSec"><h2 data-t="preT"></h2><small data-t="preNote"></small><div class="strip" id="preList"></div></section>
 <div class="tools" id="shop"><h2 data-t="stockT"></h2><div class="tabs kind" id="kind"></div><div class="tabs" id="tabs"></div><div class="find"><input id="q"><select id="sort"><option value="" data-t="s0"></option><option value="1" data-t="s1"></option><option value="-1" data-t="s2"></option></select></div></div>
 <div class="tabs" id="subs"></div><div id="grid"></div>
+<section class="cheer" id="cheer"><h2 data-t="chT"></h2><p data-t="chSub"></p><select id="chG"></select><div id="chBtns"></div><p id="chDone" role="status"></p><small data-t="chNote"></small></section>
 <section class="how"><h2 data-t="how"></h2><ol><li data-t="w1"></li><li data-t="w2"></li><li data-t="w3"></li></ol></section></main>
 <div class="wrap"><section class="sec faq"><h2 data-t="faqT"></h2><details><summary data-t="q1"></summary><p data-t="a1"></p></details><details><summary data-t="q2"></summary><p data-t="a2"></p></details></section></div>
 <footer data-t="foot"></footer>
-<dialog id="dlg"><div class="top"><h2 style="width:auto" data-t="cart"></h2><button class="bag" id="close" data-t="close"></button></div><div id="list"></div><div class="sum" id="total"></div><button class="add" style="width:100%" id="pay" data-t="pay"></button><p id="note" role="status"></p></dialog>
+<dialog id="dlg"><div class="top"><h2 style="width:auto" data-t="cart"></h2><button class="bag" id="close" data-t="close"></button></div><div id="list"></div><div class="sum" id="total"></div><button class="add" style="width:100%" id="pay" data-t="pay"></button><form id="co" hidden><input id="coN" required maxlength="60"><input id="coP" required maxlength="30"><input id="coA" required maxlength="80"><button class="add" data-t="place"></button><small data-t="demoWarn"></small></form><p id="note" role="status"></p><div id="mine"></div></dialog>
+<script src="data.js"></script>
 <script>
-const cards=[["A", "BTS", 15, 3, "#b9a2ff", "#ffc2da", "★", "b", "c", "new", "alb"], ["B", "BLACKPINK", 22, 1, "#ff9fc4", "#ffe1a8", "♥", "g", "c", "new", "pob"], ["C", "SEVENTEEN", 18, 5, "#9fe6d0", "#b9d4ff", "✿", "b", "c", "", "alb"], ["D", "TWICE", 30, 2, "#8f86f5", "#e7a6ff", "☾", "g", "c", "", "pob"], ["E", "Stray Kids", 12, 0, "#ffc9a8", "#ff9fc4", "☁", "b", "c", "", "alb"], ["F", "aespa", 25, 4, "#a8d8ff", "#d5c2ff", "✦", "g", "c", "pre", "alb"], ["G", "ENHYPEN", 16, 6, "#ffd1e3", "#bff2e3", "❀", "b", "c", "new", "pob"], ["H", "IVE", 28, 1, "#6f5bd3", "#ff7fb1", "♪", "g", "c", "", "alb"], ["I", "TXT", 20, 3, "#b9a2ff", "#ffc2da", "★", "b", "c", "", "pob"], ["J", "LE SSERAFIM", 24, 2, "#ff9fc4", "#ffe1a8", "♥", "g", "c", "", "alb"], ["K", "SEVENTEEN", 75, 8, "#ffd1e3", "#b9a2ff", "♥", "b", "a", "pre", "full"], ["L", "aespa", 68, 5, "#c8f3e6", "#a8d8ff", "♥", "g", "a", "new", "mini"], ["M", "Stray Kids", 180, 2, "#8f86f5", "#ffc2da", "♥", "b", "l", "pre", "stick"], ["N", "TWICE", 175, 3, "#ff9fc4", "#ffe1a8", "♥", "g", "l", "", "stick"], ["O", "ENHYPEN", 25, 9, "#a8d8ff", "#d5c2ff", "♥", "b", "m", "", "key"], ["P", "IVE", 22, 7, "#ffc9a8", "#ff9fc4", "♥", "g", "m", "new", "plush"], ["Q", "BTS", 18, 6, "#c8f3e6", "#d5c2ff", "♥", "b", "l", "", "acc"], ["R", "", 8, 30, "#e4dcf5", "#c8f3e6", "♥", "", "s", "", "sleeve"], ["S", "", 35, 10, "#ffd1e3", "#e4dcf5", "♥", "", "s", "", "binder"], ["T", "BABYMONSTER", 20, 5, "#3b2a4f", "#ff5c7a", "★", "g", "c", "new", "pob"]],cart={},$=id=>document.getElementById(id);let grp="",kind="",type="",onlyFav=false,lang="en",favs=new Set();try{favs=new Set(JSON.parse(localStorage.getItem("favs"))||[])}catch(e){}
+const cards=Store.products([["A", "BTS", 15, 3, "#b9a2ff", "#ffc2da", "★", "b", "c", "new", "alb", "", "", false], ["B", "BLACKPINK", 22, 1, "#ff9fc4", "#ffe1a8", "♥", "g", "c", "new", "pob", "", "", false], ["C", "SEVENTEEN", 18, 5, "#9fe6d0", "#b9d4ff", "✿", "b", "c", "", "alb", "", "", false], ["D", "TWICE", 30, 2, "#8f86f5", "#e7a6ff", "☾", "g", "c", "", "pob", "", "", false], ["E", "Stray Kids", 12, 0, "#ffc9a8", "#ff9fc4", "☁", "b", "c", "", "alb", "", "", false], ["F", "aespa", 25, 4, "#a8d8ff", "#d5c2ff", "✦", "g", "c", "pre", "alb", "", "", false], ["G", "ENHYPEN", 16, 6, "#ffd1e3", "#bff2e3", "❀", "b", "c", "new", "pob", "", "", false], ["H", "IVE", 28, 1, "#6f5bd3", "#ff7fb1", "♪", "g", "c", "", "alb", "", "", false], ["I", "TXT", 20, 3, "#b9a2ff", "#ffc2da", "★", "b", "c", "", "pob", "", "", false], ["J", "LE SSERAFIM", 24, 2, "#ff9fc4", "#ffe1a8", "♥", "g", "c", "", "alb", "", "", false], ["K", "SEVENTEEN", 75, 8, "#ffd1e3", "#b9a2ff", "♥", "b", "a", "pre", "full", "", "", false], ["L", "aespa", 68, 5, "#c8f3e6", "#a8d8ff", "♥", "g", "a", "new", "mini", "", "", false], ["M", "Stray Kids", 180, 2, "#8f86f5", "#ffc2da", "♥", "b", "l", "pre", "stick", "", "", false], ["N", "TWICE", 175, 3, "#ff9fc4", "#ffe1a8", "♥", "g", "l", "", "stick", "", "", false], ["O", "ENHYPEN", 25, 9, "#a8d8ff", "#d5c2ff", "♥", "b", "m", "", "key", "", "", false], ["P", "IVE", 22, 7, "#ffc9a8", "#ff9fc4", "♥", "g", "m", "new", "plush", "", "", false], ["Q", "BTS", 18, 6, "#c8f3e6", "#d5c2ff", "♥", "b", "l", "", "acc", "", "", false], ["R", "", 8, 30, "#e4dcf5", "#c8f3e6", "♥", "", "s", "", "sleeve", "", "", false], ["S", "", 35, 10, "#ffd1e3", "#e4dcf5", "♥", "", "s", "", "binder", "", "", false], ["T", "BABYMONSTER", 20, 5, "#3b2a4f", "#ff5c7a", "★", "g", "c", "new", "pob", "", "", false]]),cart=Store.read("cart",{}),$=id=>document.getElementById(id);let grp="",kind="",type="",onlyFav=false,lang="en",favs=new Set();try{favs=new Set(JSON.parse(localStorage.getItem("favs"))||[])}catch(e){}
 const T={
 en:{h1:"come get your cards",sub:"K-pop photocards shipped from Malaysia. Find your bias.",go:"Shop now",stockT:"All items",all:"All",b:"Boy groups",g:"Girl groups",find:"Search",sort:"Sort",s0:"Featured",s1:"Price: low to high",s2:"Price: high to low",card:"Sample card",left:"{n} left",none:"Out of stock",add:"Add to cart",sold:"Sold out",max:"All in cart",nofind:"No cards found. Try another word or group.",cart:"Cart",close:"Close",empty:"Your cart is empty. Pick a card.",total:"Total",pay:"Checkout",note:"This is a preview. Orders are not open yet.",how:"How to buy",w1:"Choose your cards and add them to the cart",w2:"Enter your name, phone number and address",w3:"We message you on WhatsApp for payment, then ship",foot:"Sajangnim K-Pop Store is an unofficial shop. Preview only: items and prices are samples.",less:"Remove one",more:"Add one"},
 zh:{h1:"来收卡啦",sub:"K-Pop 小卡专卖店，马来西亚发货。找到你本命的那一张。",go:"看看现货",stockT:"全部商品",all:"全部",b:"男团",g:"女团",find:"搜索商品",sort:"排序",s0:"默认排序",s1:"价格从低到高",s2:"价格从高到低",card:"示例小卡",left:"剩 {n} 件",none:"没货了",add:"加入购物车",sold:"售罄",max:"已拿完库存",nofind:"找不到这张卡，换个关键词或团体试试。",cart:"购物车",close:"关闭",empty:"购物车还是空的，去挑一张吧。",total:"合计",pay:"去结账",note:"这是预览版，还不能下单。",how:"怎么买",w1:"挑好商品，加入购物车",w2:"填写姓名、电话和地址",w3:"我们用 WhatsApp 联系你付款，收款后寄出",foot:"Sajangnim K-Pop Store 是非官方商店。预览版：商品与价格为示例。",less:"减少",more:"增加"},
@@ -124,27 +134,29 @@ Object.entries({"en": ["New shop preview. Items and prices are samples.", "Photo
 Object.entries({"en": ["Storage", "Album cards", "Pre-order benefit cards", "Mini albums", "Full albums", "Lightsticks", "Lightstick accessories", "Keyrings", "Plush", "Sleeves", "Binders", "See all"], "zh": ["卡片收纳", "专辑卡", "特典卡", "迷你专辑", "正规专辑", "手灯", "手灯配件", "挂件", "玩偶", "卡套", "卡册", "查看全部"], "th": ["ที่เก็บการ์ด", "การ์ดจากอัลบั้ม", "การ์ดของแถมพรีออเดอร์", "มินิอัลบั้ม", "อัลบั้มเต็ม", "แท่งไฟ", "อุปกรณ์แท่งไฟ", "พวงกุญแจ", "ตุ๊กตา", "ซองใส่การ์ด", "แฟ้มสะสมการ์ด", "ดูทั้งหมด"], "vi": ["Bảo quản card", "Card album", "Card quà đặt trước", "Mini album", "Full album", "Lightstick", "Phụ kiện lightstick", "Móc khóa", "Thú bông", "Sleeve", "Binder", "Xem tất cả"], "id": ["Penyimpanan", "Kartu album", "Kartu benefit pre-order", "Mini album", "Full album", "Lightstick", "Aksesori lightstick", "Gantungan kunci", "Boneka", "Sleeve", "Binder", "Lihat semua"], "fil": ["Lagayan ng card", "Album cards", "Pre-order benefit cards", "Mini album", "Full album", "Lightstick", "Accessory ng lightstick", "Keychain", "Plush", "Sleeve", "Binder", "Tingnan lahat"], "ko": ["포카 보관", "앨범 포카", "예약 특전 포카", "미니 앨범", "정규 앨범", "응원봉", "응원봉 액세서리", "키링", "인형", "슬리브", "바인더", "전체 보기"]}).forEach(([l,v])=>'s alb pob mini full stick acc key plush sleeve binder seeAll'.split(' ').forEach((k,i)=>T[l][k]=v[i]));
 const CAT={c:['alb','pob'],a:['mini','full'],l:['stick','acc'],m:['key','plush'],s:['sleeve','binder']},ICON={c:'💌',a:'💿',l:'🪄',m:'🧸',s:'📒'};let sub='';
 const L=[["en","ENG","English"],["zh","中文","中文"],["th","ไทย","ไทย"],["vi","Việt","Tiếng Việt"],["id","Indo","Bahasa Indonesia"],["fil","FIL","Filipino"],["ko","한글","한국어"]];
-const t=k=>T[lang][k],name=c=>t(c[10])+" "+c[0];
-const art=c=>`<div class="sleeve"><div class="art ${c[8]}" style="--a:${c[4]};--b:${c[5]}">${c[8]=="c"?c[6]:"<i></i>"}</div></div>`;
+const t=k=>T[lang][k],name=c=>c[12]||t(c[10])+" "+c[0];
+const art=c=>c[11]?`<div class="sleeve"><div class="art"><img src="${c[11]}" alt=""></div></div>`:`<div class="sleeve"><div class="art ${c[8]}" style="--a:${c[4]};--b:${c[5]}">${c[8]=="c"?c[6]:"<i></i>"}</div></div>`;
 $("fan").innerHTML=[cards[2],cards[0],cards[1]].map(art).join("");
 const tab=(k,v,cur,label)=>`<button aria-pressed="${v==cur}" data-${k}="${v}">${label}</button>`;
 function draw(){
+ for(const i in cart){const c=cards[i];if(!c||c[13]||!c[3])delete cart[i];else cart[i]=Math.min(cart[i],c[3])}
+ Store.update("cart",{},v=>{for(const k in v)delete v[k];Object.assign(v,cart)});
  document.documentElement.lang=lang;
  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
  $("q").placeholder=t("find");$("q").setAttribute("aria-label",t("find"));$("sort").setAttribute("aria-label",t("sort"));
  $("menu").innerHTML=L.map(([c,,n])=>tab("lang",c,lang,n)).join("");
  $("kind").innerHTML=[["",t("all")],["b",t("b")],["g",t("g")]].map(([v,n])=>tab("kind",v,kind,n)).join("");
- const groups=[...new Set(cards.filter(c=>!kind||c[7]==kind).map(c=>c[1]))];
+ const groups=[...new Set(cards.filter(c=>c[1]&&!c[13]&&!kind||c[7]==kind).map(c=>c[1]))];
  $("tabs").innerHTML=`<button data-only="1" aria-pressed="${onlyFav}">♥ ${t("fav")}</button>`+["",...groups].map(g=>tab("g",g,grp,g||t("all"))).join("");
  const q=$("q").value.trim().toLowerCase(),s=+$("sort").value;
- let l=cards.map((c,i)=>[c,i]).filter(([c,i])=>(!kind||c[7]==kind)&&(!grp||c[1]==grp)&&(!type||c[8]==type)&&(!sub||c[10]==sub)&&(!onlyFav||favs.has(i))&&(name(c)+c[1]+t(c[8])).toLowerCase().includes(q));
+ let l=cards.map((c,i)=>[c,i]).filter(([c,i])=>!c[13]&&(!kind||c[7]==kind)&&(!grp||c[1]==grp)&&(!type||c[8]==type)&&(!sub||c[10]==sub)&&(!onlyFav||favs.has(i))&&(name(c)+c[1]+t(c[8])).toLowerCase().includes(q));
  if(s)l.sort((a,b)=>(a[0][2]-b[0][2])*s);
  const shelf=a=>`<div class="grid">${a.map(([c,i])=>item(c,i)).join("")}</div>`;
  const sections=Object.keys(CAT).map(k=>[k,l.filter(([c])=>c[8]==k)]).filter(([,a])=>a.length);
  $("grid").innerHTML=!l.length?`<p>${t("nofind")}</p>`:type?shelf(l):sections.map(([k,a])=>`<section class="shelf"><div class="shelfTop"><h3>${ICON[k]} ${t(k)}</h3><button data-type="${k}">${t("seeAll")} (${a.length})</button></div>${shelf(a.slice(0,4))}</section>`).join("");
  $("subs").innerHTML=type?["",...CAT[type]].map(v=>tab("sub",v,sub,v?t(v):t("all"))).join(""):"";
  function item(c,i){const full=(cart[i]||0)>=c[3];return `<article class="item ${c[3]?'':'sold'}">${c[9]?`<span class="tag ${c[9]}">${t(c[9])}</span>`:""}<button class="fav" data-fav="${i}" aria-pressed="${favs.has(i)}" aria-label="${t("fav")}">${favs.has(i)?"♥":"♡"}</button>${art(c)}<b>${name(c)}</b><div class="meta"><span>${c[1]||t(c[8])}</span><span>${c[3]?t("left").replace("{n}",c[3]):t("none")}</span></div><span class="price">RM ${c[2].toFixed(2)}</span><button class="add" data-add="${i}" ${full?'disabled':''}>${t(!c[3]?"sold":full?"max":"add")}</button></article>`}
- for(const [f,id] of [["new","new"],["pre","pre"]])$(id+"List").innerHTML=cards.map((c,i)=>c[9]==f?item(c,i):"").join("");
+ for(const [f,id] of [["new","new"],["pre","pre"]])$(id+"List").innerHTML=cards.map((c,i)=>c[9]==f&&!c[13]?item(c,i):"").join("");
  $("cats").innerHTML=Object.entries(ICON).map(([v,ic])=>`<button data-type="${v}" aria-pressed="${type==v}"><span aria-hidden="true">${ic}</span>${t(v)}</button>`).join("");
  const e=Object.entries(cart);
  $("open").textContent=t("cart")+" "+e.reduce((a,[,n])=>a+n,0);
@@ -211,9 +223,10 @@ const trail=()=>bias?[FANS[bias][0],FANS[bias][1],"✦"]:["S","K","S"];
 addEventListener("pointermove",ev=>{if(ev.pointerType!="mouse"||ev.timeStamp-last<60)return;last=ev.timeStamp;const p=trail();spit(ev.clientX,ev.clientY,p[n++%p.length],55,15)});
 function beep(notes){
  if(!sound)return;
- try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
- notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),at=ac.currentTime+i*.07;o.type="sine";o.frequency.value=f;
-  g.gain.setValueAtTime(.12,at);g.gain.exponentialRampToValueAtTime(.001,at+.14);o.connect(g).connect(ac.destination);o.start(at);o.stop(at+.15)})}catch(e){}
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+ const play=()=>notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),at=ac.currentTime+i*.07;o.type="sine";o.frequency.value=f;
+  g.gain.setValueAtTime(.12,at);g.gain.exponentialRampToValueAtTime(.001,at+.14);o.connect(g).connect(ac.destination);o.start(at);o.stop(at+.15)});
+ ac.state=='running'?play():ac.resume().then(play)}catch(e){}
 }
 function toast(m){const e=$("toast");($("dlg").open?$("dlg"):document.body).appendChild(e);e.textContent=m;e.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("on"),1400)}
 document.addEventListener("click",ev=>{const el=ev.target.closest("button,a,select,summary,input");if(!el||el.disabled)return;
@@ -225,7 +238,44 @@ document.addEventListener("click",ev=>{const el=ev.target.closest("button,a,sele
 },true);
 $("bias").onchange=ev=>{bias=ev.target.value;save("bias",bias);fanUI();beep([520,780,1040]);const r=$("bias").getBoundingClientRect(),p=trail();for(let i=0;i<24;i++)spit(r.x+r.width/2,r.bottom,p[i%p.length],160,14+Math.random()*14)};
 document.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;
- if(b.id=="snd"){sound=!sound;save("sound",sound?"1":"0");fanUI();beep([880])}
+ if(b.id=="snd"){sound=!sound;save("sound",sound?"1":"0");fanUI();if(sound)beep([660,880,1320])}
  if(b.id=="shopFan"){grp=bias;kind="";type="";sub="";onlyFav=false;$("q").value="";draw();$("shop").scrollIntoView()}});
+// 一开始操作页面，语言按钮就停在当前语言
+document.addEventListener("click",ev=>{if(locked||ev.target.closest(".lang"))return;locked=true;
+ const i=L.findIndex(x=>x[0]==lang);if(i!=shown)flipTo(i)},true);
+Object.entries({"en": ["Cheer corner", "One tap, once a day for each group.", "Pick a group", "Your cheer for {g} is saved. See you tomorrow!", "Preview: saved on this device only. It is not sent to the artists.", "Rest well 🌙", "Good luck with the comeback ✨", "Eat well 🍚", "Thank you for the music 🎵"], "zh": ["应援小角落", "点一下就好，每个团每天一次。", "选一个团", "你给 {g} 的应援记下了，明天见！", "预览版：只存在你的设备上，不会发送给艺人。", "好好休息 🌙", "回归加油 ✨", "记得好好吃饭 🍚", "谢谢你们的歌 🎵"], "th": ["มุมส่งกำลังใจ", "แตะครั้งเดียว วงละหนึ่งครั้งต่อวัน", "เลือกวง", "บันทึกกำลังใจให้ {g} แล้ว พรุ่งนี้เจอกัน", "ตัวอย่าง: บันทึกในเครื่องนี้เท่านั้น ไม่ได้ส่งถึงศิลปิน", "พักผ่อนเยอะๆ นะ 🌙", "คัมแบ็กครั้งนี้สู้ๆ ✨", "ทานข้าวให้อร่อยนะ 🍚", "ขอบคุณสำหรับเพลง 🎵"], "vi": ["Góc cổ vũ", "Chỉ một chạm, mỗi nhóm một lần mỗi ngày.", "Chọn nhóm", "Đã lưu lời cổ vũ cho {g}. Hẹn mai nhé!", "Bản xem trước: chỉ lưu trên máy này, không gửi đến nghệ sĩ.", "Nghỉ ngơi nhé 🌙", "Comeback thành công nhé ✨", "Nhớ ăn ngon nhé 🍚", "Cảm ơn vì âm nhạc 🎵"], "id": ["Pojok dukungan", "Cukup satu ketuk, sekali sehari per grup.", "Pilih grup", "Dukunganmu untuk {g} tersimpan. Sampai besok!", "Pratinjau: hanya tersimpan di perangkat ini, tidak dikirim ke artis.", "Istirahat yang cukup 🌙", "Semangat comeback-nya ✨", "Jangan lupa makan 🍚", "Terima kasih untuk lagunya 🎵"], "fil": ["Cheer corner", "Isang pindot lang, isang beses kada araw bawat grupo.", "Pumili ng grupo", "Na-save ang cheer mo para sa {g}. Kita tayo bukas!", "Preview: sa device mo lang naka-save. Hindi ito ipinapadala sa artists.", "Magpahinga nang mabuti 🌙", "Good luck sa comeback ✨", "Kumain nang maayos 🍚", "Salamat sa musika 🎵"], "ko": ["응원 코너", "한 번만 누르면 돼요. 그룹마다 하루 한 번.", "그룹 선택", "{g} 응원이 저장됐어요. 내일 또 만나요!", "미리보기: 이 기기에만 저장되며 아티스트에게 전달되지 않아요.", "푹 쉬어요 🌙", "컴백 화이팅 ✨", "밥 잘 챙겨 먹어요 🍚", "좋은 음악 고마워요 🎵"]}).forEach(([l,v])=>'chT chSub chPick chDone chNote m1 m2 m3 m4'.split(' ').forEach((k,i)=>T[l][k]=v[i]));
+// 应援角：只有固定句子，每团每天一次，不排名、不能留言
+let chG="",cheers={};try{cheers=JSON.parse(localStorage.getItem("cheers"))||{}}catch(e){}
+const today=()=>new Date().toLocaleDateString("sv");
+function cheerUI(){
+ const g=chG||bias,done=cheers[g]&&cheers[g].d==today()?cheers[g]:null;
+ $("chG").innerHTML=`<option value="">${t("chPick")}</option>`+Object.keys(FANS).map(x=>`<option ${x==g?"selected":""}>${x}</option>`).join("");
+ $("chG").setAttribute("aria-label",t("chPick"));
+ $("chBtns").innerHTML=[1,2,3,4].map(i=>`<button type="button" data-ch="${i}" aria-pressed="${!!done&&done.m==i}" ${!g||done?"disabled":""}>${t("m"+i)}</button>`).join("");
+ $("chDone").textContent=done?t("chDone").replace("{g}",g):"";
+}
+const fanDraw=draw;draw=function(){fanDraw();cheerUI()};
+$("chG").onchange=ev=>{chG=ev.target.value;cheerUI()};
+$("bias").addEventListener("change",()=>{chG="";cheerUI()});
+$("chBtns").addEventListener("click",ev=>{const b=ev.target.closest("[data-ch]"),g=chG||bias;if(!b||!g)return;
+ cheers[g]={d:today(),m:+b.dataset.ch};save("cheers",JSON.stringify(cheers));cheerUI()});
+Object.entries({"en": ["Log in", "Log out", "Dashboard", "Name", "Phone", "Address", "Place order", "Order placed!", "Please log in to check out.", "My orders", "Demo only: use made-up details.", "Awaiting payment", "Paid", "Shipped"], "zh": ["登录", "登出", "后台", "姓名", "电话", "地址", "提交订单", "下单成功！", "请先登录再结账。", "我的订单", "模拟版：请填假资料。", "待付款", "已付款", "已寄出"], "th": ["เข้าสู่ระบบ", "ออกจากระบบ", "หลังร้าน", "ชื่อ", "เบอร์โทร", "ที่อยู่", "สั่งซื้อ", "สั่งซื้อแล้ว!", "กรุณาเข้าสู่ระบบก่อนชำระเงิน", "คำสั่งซื้อของฉัน", "ตัวอย่างเท่านั้น: ใช้ข้อมูลสมมติ", "รอชำระ", "ชำระแล้ว", "จัดส่งแล้ว"], "vi": ["Đăng nhập", "Đăng xuất", "Quản trị", "Tên", "Điện thoại", "Địa chỉ", "Đặt hàng", "Đặt hàng thành công!", "Hãy đăng nhập để thanh toán.", "Đơn của tôi", "Bản demo: hãy nhập thông tin giả.", "Chờ thanh toán", "Đã thanh toán", "Đã gửi"], "id": ["Masuk", "Keluar", "Dasbor", "Nama", "Telepon", "Alamat", "Buat pesanan", "Pesanan dibuat!", "Masuk dulu untuk bayar.", "Pesanan saya", "Demo: pakai data palsu.", "Menunggu bayar", "Dibayar", "Dikirim"], "fil": ["Mag-log in", "Mag-log out", "Dashboard", "Pangalan", "Telepono", "Address", "Umorder", "Naipadala ang order!", "Mag-log in muna para mag-checkout.", "Mga order ko", "Demo lang: gumamit ng pekeng detalye.", "Hinihintay ang bayad", "Bayad na", "Naipadala na"], "ko": ["로그인", "로그아웃", "관리", "이름", "전화번호", "주소", "주문하기", "주문 완료!", "결제하려면 로그인하세요.", "내 주문", "데모: 가짜 정보를 입력하세요.", "결제 대기", "결제 완료", "발송 완료"]}).forEach(([l,v])=>'login logout panel coN coP coA place placed needLogin myOrders demoWarn st0 st1 st2'.split(' ').forEach((k,i)=>T[l][k]=v[i]));
+// 账号与结账（模拟）
+function acctUI(){
+ const u=Store.current();
+ $("acct").innerHTML=!u?`<a href="login.html">${t("login")}</a>`:`<span>${u.u}</span>`+(u.role!="customer"?`<a href="${u.role=="super"?"super":"admin"}.html">${t("panel")}</a>`:"")+`<button type="button" id="bye">${t("logout")}</button>`;
+ for(const k of ["coN","coP","coA"]){$(k).placeholder=t(k);$(k).setAttribute("aria-label",t(k))}
+ const my=u?Store.orders().filter(o=>o.user==u.u):[];
+ $("mine").innerHTML=my.length?`<h3>${t("myOrders")}</h3>`+my.map(o=>`<div class="line"><span>#${o.id} RM ${o.total.toFixed(2)}<br><small>${o.items}</small></span><small>${t("st"+o.st)}</small></div>`).join(""):"";
+}
+const acctDraw=draw;draw=function(){acctDraw();acctUI()};
+$("pay").onclick=()=>{if(!Store.current()){$("note").innerHTML=`${t("needLogin")} <a href="login.html">${t("login")}</a>`;return}$("co").hidden=false};
+$("co").onsubmit=ev=>{ev.preventDefault();const u=Store.current(),e=Object.entries(cart);if(!u||!e.length)return;
+ const fresh=Store.products();if(e.some(([i,n])=>!fresh[i]||fresh[i][13]||fresh[i][3]<n))return location.reload();
+ const items=e.map(([i,n])=>name(cards[i])+" x"+n).join(", "),total=e.reduce((a,[i,n])=>a+fresh[i][2]*n,0);
+ Store.update("orders",[],l=>l.unshift({id:l.length+1,user:u.u,name:Store.clean($("coN").value),phone:Store.clean($("coP").value),addr:Store.clean($("coA").value),items:Store.clean(items),total,st:0}));
+ Store.update("products",[],l=>e.forEach(([i,n])=>{l[i][3]-=n;cards[i][3]=l[i][3]}));
+ for(const i in cart)delete cart[i];$("co").hidden=true;$("co").reset();draw();$("note").textContent=t("placed")};
+document.addEventListener("click",ev=>{if(ev.target.id=="bye"){Store.logout();$("co").hidden=true;draw()}});
 draw();
 </script></body></html>
